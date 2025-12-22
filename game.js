@@ -6,7 +6,6 @@ var userClickedPattern = [];
 var started = false;
 var level = 0;
 
-// Start the game on keypress
 $(document).keypress(function () {
   if (!started) {
     $("#level-title").text("Level " + level);
@@ -56,7 +55,6 @@ function checkAnswer(currentLevel) {
   }
 }
 
-// Generate next sequence
 function nextSequence() {
 
   userClickedPattern = [];
@@ -71,14 +69,10 @@ function nextSequence() {
   $("#" + randomChosenColour).fadeIn(100).fadeOut(100).fadeIn(100);
   playSound(randomChosenColour);
 }
-
-// Play sound
 function playSound(name) {
   var audio = new Audio("sounds/" + name + ".mp3");
   audio.play();
 }
-
-// Animation
 function animatePress(currentColor) {
   $("#" + currentColor).addClass("pressed");
   setTimeout(function () {
@@ -93,3 +87,4 @@ function startOver() {
   gamePattern = [];
   started = false;
 }
+
